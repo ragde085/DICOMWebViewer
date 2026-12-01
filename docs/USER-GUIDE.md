@@ -58,7 +58,7 @@ The study contains personal and health data. Do not post it on social media or s
 
 **Is my study uploaded to the internet?**
 No. The service only delivers the viewer (a web page). The browser on your computer reads and processes your
-files, and the page carries a security policy that stops it from sending data to other sites.
+files, and the page has no upload code; its security policy also blocks background connections to other sites.
 
 **Do I need to install something or create an account?**
 No. An up-to-date Chrome, Edge, Firefox or Safari is enough.
@@ -91,6 +91,11 @@ lost when you close the tab.
 **Does it cost anything?**
 No. It is free and open source, built on [OHIF Viewer](https://github.com/OHIF/Viewers) (MIT license).
 Report problems at <https://github.com/ragde085/DICOMWebViewer/issues>.
+
+## Support the project
+
+DICOMWebViewer is free and ad-free. If it helps you, you can [donate with PayPal](https://www.paypal.com/qrcodes/p2pqrc/P789U8EKNCYX6). It is optional, and your
+study is never sent anywhere when you do.
 
 ## Glossary
 

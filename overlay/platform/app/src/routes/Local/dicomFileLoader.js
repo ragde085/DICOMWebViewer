@@ -19,7 +19,9 @@ const DICOMFileLoader = new (class extends FileLoader {
     const dicomData = dcmjs.data.DicomMessage.readFile(image, {
       untilTag: PIXEL_DATA_TAG,
       includeUntilTagValue: false,
-      noCopy: true,
+      // No `noCopy`: with it, binary header values (for example Siemens CSA blocks in
+      // every MR image) would be views over the whole file buffer and keep the pixel
+      // data alive in the metadata store. Copying them lets the buffer be freed.
     });
     // the stop marker leaves an empty PixelData entry behind; remove it
     delete dicomData.dict[PIXEL_DATA_TAG];

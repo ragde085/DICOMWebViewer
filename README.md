@@ -20,13 +20,20 @@ The page has its own help and FAQ in Spanish and English: `/help/`. Full guides:
 
 ## Privacy
 
-Everything runs in your browser. Your files are read locally and **never uploaded**. The page's security policy
-(`connect-src 'self'`) makes the browser itself refuse requests to other sites. Cloudflare only serves the app.
+Everything runs in your browser. Your files are read locally and **never uploaded**: the app has no upload code,
+and the page's security policy (`connect-src 'self'`) blocks background network connections (fetch, XHR,
+WebSocket) to other sites. Links you click, such as help or donate, do open other pages. Cloudflare only serves
+the app and rate-limits abusive traffic.
 
 ## Not a medical device
 
 For review and convenience only. It is not cleared for diagnosis. Diagnostic reads should use the original DICOM
 files in certified software.
+
+## Support the project
+
+It is free and ad-free. If it helps you, you can [donate with PayPal](https://www.paypal.com/qrcodes/p2pqrc/P789U8EKNCYX6); it is entirely optional. The viewer
+also shows a Donate button on its first page and on the help page.
 
 ## Good to know
 

@@ -40,6 +40,13 @@
   code { background: var(--acc-bg); padding: 1px 6px; border-radius: 4px; font-size: .92em; }
   dt { font-weight: 600; margin-top: .6rem; } dd { margin: 0 0 .2rem 0; color: var(--dim); }
   footer { margin-top: 2.5rem; color: var(--dim); font-size: .9rem; }
+  .donate { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+  .donate[hidden] { display: none; }
+  .donate img { width: 150px; height: auto; border-radius: 10px; border: 1px solid var(--line); background: #fff; }
+  .donate .txt { flex: 1 1 240px; }
+  .paypal { display: inline-block; margin-top: 8px; padding: 10px 20px; background: #0070ba; color: #fff;
+    border-radius: 999px; text-decoration: none; font-weight: 600; }
+  .paypal:hover { background: #005ea6; }
   body { overflow-wrap: anywhere; }
   @media (max-width: 520px) {
     .wrap { padding: 14px 14px 48px; }
@@ -117,7 +124,7 @@
   <h2>Preguntas frecuentes</h2>
 
   <details><summary>¿Se sube mi estudio a internet?</summary>
-    <p>No. El servicio solo entrega el programa del visor (una página web). Sus archivos los lee el navegador en su propia computadora y se procesan ahí. La página además tiene una política de seguridad que impide que el navegador envíe datos a otros sitios.</p></details>
+    <p>No. El servicio solo entrega el programa del visor (una página web). Sus archivos los lee el navegador en su propia computadora y se procesan ahí. La página no contiene código para subir archivos y su política de seguridad bloquea las conexiones de red en segundo plano hacia otros sitios. Los enlaces que usted pulsa (ayuda, donar) sí abren otras páginas.</p></details>
 
   <details><summary>¿Necesito instalar algo o crear una cuenta?</summary>
     <p>No. Basta con un navegador actualizado: Chrome, Edge, Firefox o Safari. No hay registro ni contraseña.</p></details>
@@ -219,7 +226,7 @@
   <h2>Frequently asked questions</h2>
 
   <details><summary>Is my study uploaded to the internet?</summary>
-    <p>No. The service only delivers the viewer program (a web page). Your files are read and processed by the browser on your own computer. The page also carries a security policy that prevents the browser from sending data to other sites.</p></details>
+    <p>No. The service only delivers the viewer program (a web page). Your files are read and processed by the browser on your own computer. The page has no upload code and its security policy blocks background network connections to other sites. Links you click (help, donate) do open other pages.</p></details>
 
   <details><summary>Do I need to install anything or create an account?</summary>
     <p>No. An up-to-date browser is enough: Chrome, Edge, Firefox or Safari. No sign-up, no password.</p></details>
@@ -268,29 +275,25 @@
   </dl>
 </div>
 
+<div class="box donate" id="donate" hidden>
+  <div class="txt">
+    <strong data-l="es">Apoye este proyecto</strong><strong data-l="en">Support this project</strong>
+    <p data-l="es" style="color:var(--dim)">Es gratuito y sin publicidad. Si le resulta útil, puede donar con PayPal; es totalmente opcional. Al pulsar se abre PayPal en otra pestaña y su estudio no se envía a ningún lado.</p>
+    <p data-l="en" style="color:var(--dim)">It is free and ad-free. If it helps you, you can donate with PayPal; it is entirely optional. The link opens PayPal in a new tab and your study is not sent anywhere.</p>
+    <a class="paypal" id="donateBtn" href="#" target="_blank" rel="noopener noreferrer">
+      <span data-l="es">Donar con PayPal</span><span data-l="en">Donate with PayPal</span>
+    </a>
+  </div>
+  <img src="paypal-qr.png" width="150" alt="Código QR de PayPal / PayPal QR code">
+</div>
+
 <footer>
   <span data-l="es">DICOMWebViewer · basado en OHIF Viewer (MIT) · para consulta, no para diagnóstico.</span>
   <span data-l="en">DICOMWebViewer · built on OHIF Viewer (MIT) · for review, not for diagnosis.</span>
 </footer>
 
 </div>
-<script>
-(function () {
-  var html = document.documentElement, buttons = document.querySelectorAll('.lang button');
-  function pick() {
-    var q = /[?&]lang=(es|en)/.exec(location.search); if (q) return q[1];
-    try { var s = localStorage.getItem('lang'); if (s === 'es' || s === 'en') return s; } catch (e) {}
-    return (navigator.language || 'es').toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
-  }
-  function set(l) {
-    html.lang = l;
-    document.title = l === 'es' ? 'Ayuda — DICOMWebViewer' : 'Help — DICOMWebViewer';
-    buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.set === l ? 'true' : 'false'); });
-    try { localStorage.setItem('lang', l); } catch (e) {}
-  }
-  buttons.forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.set); }); });
-  set(pick());
-})();
-</script>
+<script src="/app-config.js"></script>
+<script src="help.js"></script>
 </body>
 </html>

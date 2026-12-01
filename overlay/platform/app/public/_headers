@@ -2,16 +2,18 @@
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: no-referrer
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
-  # Privacy lock: the page may not make network requests to any other host, so
-  # loaded studies cannot leave the browser. 'unsafe-eval' and WASM are needed
-  # by the image decoders; blob: and data: by the viewer's workers and canvases.
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' blob: data:; worker-src 'self' blob:; media-src 'self' blob:; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Strict-Transport-Security: max-age=31536000
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  X-Permitted-Cross-Domain-Policies: none
+  # Content-Security-Policy. The script-hash placeholder in the policy below is replaced at build
+  # time (scripts/postbuild.mjs) with the SHA-256 hashes of the page's inline scripts, so no 'unsafe-inline' or
+  # 'unsafe-eval' is needed for scripts. connect-src limits fetch/XHR/WebSocket to this
+  # origin, so the page cannot silently upload data; it does NOT stop top-level
+  # navigation (clicking a link, window.open), which CSP cannot restrict.
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob: {{SCRIPT_HASHES}}; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' blob: data:; worker-src 'self' blob:; media-src 'self' blob:; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'
 
-# Hashed bundles can be cached forever; HTML and config must always revalidate.
-/*.html
-  Cache-Control: no-cache
-/config/*
-  Cache-Control: no-cache
-/sw.js
+# The donate link lives in app-config.js: always revalidate so a changed link is picked up.
+/app-config.js
   Cache-Control: no-cache

@@ -7,6 +7,8 @@ import Dropzone from 'react-dropzone';
 import filesToStudies from './filesToStudies';
 import expandInputFiles from './expandInputFiles';
 
+import i18n from '@ohif/i18n';
+
 import { extensionManager } from '../../App';
 
 import { Button, Icons } from '@ohif/ui-next';
@@ -24,6 +26,11 @@ const TEXT = {
     loadZip: 'Cargar zip/archivos',
     loadFolder: 'Cargar carpeta',
     help: 'Ayuda y preguntas frecuentes',
+    partialTitle: 'Estudio posiblemente incompleto',
+    partial: n =>
+      `No se pudieron leer ${n} archivo(s), por lo que pueden faltar imágenes. No decida un diagnóstico o tratamiento con este visor; use el estudio original.`,
+    donate: 'Apoyar este proyecto con PayPal',
+    donateNote: 'Gratis y sin publicidad. Donar es opcional; su estudio nunca se envía.',
     none: 'No se encontraron archivos DICOM en lo que seleccionó.',
     zip: 'No se pudo leer el archivo zip: ',
     unreadable: 'No se pudieron leer los archivos como imágenes DICOM.',
@@ -37,6 +44,11 @@ const TEXT = {
     loadZip: 'Load zip/files',
     loadFolder: 'Load folder',
     help: 'Help and FAQ',
+    partialTitle: 'Study may be incomplete',
+    partial: n =>
+      `${n} file(s) could not be read, so images may be missing. Do not base a diagnosis or treatment on this viewer; use the original study.`,
+    donate: 'Support this project with PayPal',
+    donateNote: 'Free and ad-free. Donating is optional; your study is never sent.',
     none: 'No DICOM files were found in what you selected.',
     zip: 'Could not read the zip file: ',
     unreadable: 'The files could not be read as DICOM images.',
@@ -63,6 +75,13 @@ const isTouchDevice = (): boolean => {
     /Android|iPhone|iPad|iPod/i.test(ua) ||
     (navigator.maxTouchPoints > 1 && /Mac/i.test(navigator.platform || '')) // iPadOS reports as Mac
   );
+};
+
+// Donate link comes from the app config (config/local-only.js -> donateUrl). Only
+// https links are used; an empty value hides the button.
+const getDonateUrl = (): string => {
+  const url = (window as any).config?.donateUrl;
+  return typeof url === 'string' && url.startsWith('https://') ? url : '';
 };
 
 const getLoadButton = (onDrop, text, isDir) => {
@@ -109,7 +128,7 @@ type LocalProps = {
 
 function Local({ modePath }: LocalProps) {
   const { servicesManager } = useSystem();
-  const { customizationService } = servicesManager.services;
+  const { customizationService, uiNotificationService } = servicesManager.services;
   const navigate = useNavigate();
   const dropzoneRef = useRef();
   const [dropInitiated, setDropInitiated] = React.useState(false);
@@ -120,11 +139,12 @@ function Local({ modePath }: LocalProps) {
     setLangState(l);
     try {
       window.localStorage.setItem('lang', l);
-      // OHIF's own UI language (it ships an `es` translation) follows the same choice
-      window.localStorage.setItem('i18nextLng', l === 'es' ? 'es' : 'en-US');
     } catch (e) {
       /* storage blocked: language just is not remembered */
     }
+    // OHIF's own UI language (it ships an `es` translation) follows the same choice.
+    // changeLanguage also updates the localStorage/cookie cache OHIF reads at startup.
+    i18n.changeLanguage(l === 'es' ? 'es' : 'en-US');
   };
 
   const LoadingIndicatorProgress = customizationService.getCustomization(
@@ -162,11 +182,20 @@ function Local({ modePath }: LocalProps) {
       return;
     }
 
-    const studies = await filesToStudies(files, dataSource);
+    const { studyUIDs: studies, failed } = await filesToStudies(files, dataSource);
     if (!studies.length) {
       setDropInitiated(false);
       setMessage({ key: 'unreadable' });
       return;
+    }
+    if (failed > 0) {
+      // the notification outlives the route change into the viewer
+      uiNotificationService?.show({
+        title: t.partialTitle,
+        message: t.partial(failed),
+        type: 'warning',
+        duration: 30000,
+      });
     }
 
     const query = new URLSearchParams();
@@ -195,6 +224,22 @@ function Local({ modePath }: LocalProps) {
 
     navigate(`/${modePath}?${decodeURIComponent(query.toString())}`);
   };
+
+  // The in-memory study store survives route changes inside the single-page app. If the
+  // user comes back to this page (browser Back) after viewing a study, reload so no
+  // previous patient's data stays in memory or gets opened together with the next study.
+  useEffect(() => {
+    if (DicomMetadataStore.getStudyInstanceUIDs().length > 0) {
+      window.location.reload();
+      return;
+    }
+    // keep OHIF's own language in step with the language chosen on this page
+    const want = lang === 'es' ? 'es' : 'en-US';
+    if (!(i18n.language || '').toLowerCase().startsWith(want.slice(0, 2))) {
+      i18n.changeLanguage(want);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Set body style
   useEffect(() => {
@@ -278,6 +323,19 @@ function Local({ modePath }: LocalProps) {
                   </button>
                 </span>
               </div>
+              {getDonateUrl() && (
+                <div className="flex flex-col items-center gap-1 pt-4">
+                  <a
+                    href={getDonateUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-10 items-center justify-center rounded-full bg-[#0070ba] px-5 text-sm font-semibold text-white hover:bg-[#005ea6]"
+                  >
+                    {t.donate}
+                  </a>
+                  <span className="text-muted-foreground text-xs">{t.donateNote}</span>
+                </div>
+              )}
             </div>
           </div>
         </div>

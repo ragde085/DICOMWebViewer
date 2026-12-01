@@ -20,14 +20,20 @@ La página tiene su propia ayuda y preguntas frecuentes en español e inglés: `
 
 ## Privacidad
 
-Todo se ejecuta en su navegador. Sus archivos se leen localmente y **nunca se suben**. La política de seguridad
-de la página (`connect-src 'self'`) hace que el propio navegador rechace conexiones a otros sitios. Cloudflare
-solo entrega la aplicación.
+Todo se ejecuta en su navegador. Sus archivos se leen localmente y **nunca se suben**: la aplicación no tiene
+código para subir archivos y la política de seguridad de la página (`connect-src 'self'`) bloquea las conexiones
+de red en segundo plano (fetch, XHR, WebSocket) hacia otros sitios. Los enlaces que usted pulsa, como ayuda o
+donar, sí abren otras páginas. Cloudflare solo entrega la aplicación y limita el tráfico abusivo.
 
 ## No es un dispositivo médico
 
 Solo para consulta y comodidad. No está autorizado para diagnóstico. La lectura diagnóstica debe hacerse con los
 archivos DICOM originales en software certificado.
+
+## Apoyar el proyecto
+
+Es gratuito y sin publicidad. Si le resulta útil, puede [donar con PayPal](https://www.paypal.com/qrcodes/p2pqrc/P789U8EKNCYX6); es totalmente opcional. El
+visor también muestra un botón de donación en la primera página y en la página de ayuda.
 
 ## Conviene saber
 

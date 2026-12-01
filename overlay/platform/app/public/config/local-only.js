@@ -29,6 +29,10 @@ window.config = {
   },
   showErrorDetails: 'production',
 
+  // Donate button (loader page and /help/). PayPal link from the owner's QR code.
+  // Set it to '' to hide every donate button.
+  donateUrl: 'https://www.paypal.com/qrcodes/p2pqrc/P789U8EKNCYX6',
+
   defaultDataSourceName: 'dicomlocal',
   dataSources: [
     {
