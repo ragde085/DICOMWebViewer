@@ -8,8 +8,8 @@
 # 5. copy platform/app/dist -> ./dist, drop source maps, then harden it
 #    (scripts/postbuild.mjs writes the CSP script hashes into dist/_headers)
 #
-# Requires: git, Node >= 24. pnpm 12 is used if installed; otherwise it is run through
-# `npx` for this build only, with no global install.
+# Requires: git, Node >= 24. pnpm 12 is used if installed; otherwise it is installed into
+# ./.tools for this build only, with no global install.
 set -euo pipefail
 
 OHIF_TAG="${OHIF_TAG:-v3.13.16}"
@@ -21,8 +21,12 @@ PNPM_VERSION="${PNPM_VERSION:-12.23.0}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SRC="$ROOT/ohif-src"
 
-if ! command -v pnpm >/dev/null 2>&1; then
-  pnpm() { npx --yes "pnpm@$PNPM_VERSION" "$@"; }
+# Use a working pnpm 12 if there is one. Some CI images ship a `pnpm` shim with no version
+# set (it exists but fails), so test that it actually runs. Otherwise install pnpm into
+# ./.tools (local, not global) and put it first on PATH so nested `pnpm` calls find it too.
+if ! pnpm --version 2>/dev/null | grep -q '^12\.'; then
+  npm install --silent --no-audit --no-fund --prefix "$ROOT/.tools" "pnpm@$PNPM_VERSION"
+  export PATH="$ROOT/.tools/node_modules/.bin:$PATH"
 fi
 
 if [ ! -d "$SRC/.git" ]; then

@@ -2,6 +2,7 @@
 ohif-src/
 dist/
 node_modules/
+.tools/
 .wrangler/
 
 # Never commit patient data
