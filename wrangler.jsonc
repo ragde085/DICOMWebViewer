@@ -3,6 +3,9 @@
   // name of the project you create in the dashboard (Workers & Pages -> Create).
   "name": "dicomwebviewer",
   "compatibility_date": "2026-12-01",
+  // Explicit, so the deploy log stops warning about defaults.
+  "workers_dev": true,
+  "preview_urls": true,
   "assets": {
     // Output of scripts/build.sh. _headers (privacy-lock CSP) and _redirects
     // inside it are applied by Cloudflare automatically.

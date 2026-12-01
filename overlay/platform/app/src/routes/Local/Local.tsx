@@ -11,6 +11,50 @@ import { extensionManager } from '../../App';
 
 import { Button, Icons } from '@ohif/ui-next';
 
+// DICOMWebViewer: loader page in Spanish (Mexico) and English. The language is
+// shared with /help/ through localStorage ("lang"); default follows the browser.
+type Lang = 'es' | 'en';
+const TEXT = {
+  es: {
+    drop1: 'Arrastre aquí la carpeta DICOM o un archivo .zip',
+    drop2: 'para verlo en su navegador.',
+    privacy1: 'Su estudio no sale de este equipo: lo lee su navegador',
+    privacy2: 'y nunca se sube a ningún servidor.',
+    notDiagnostic: 'Solo para consulta; no es para diagnóstico.',
+    loadZip: 'Cargar zip/archivos',
+    loadFolder: 'Cargar carpeta',
+    help: 'Ayuda y preguntas frecuentes',
+    none: 'No se encontraron archivos DICOM en lo que seleccionó.',
+    zip: 'No se pudo leer el archivo zip: ',
+    unreadable: 'No se pudieron leer los archivos como imágenes DICOM.',
+  },
+  en: {
+    drop1: 'Drag and drop a DICOM folder or .zip here',
+    drop2: 'to view it in your browser.',
+    privacy1: 'Your study stays on this device: it is read by your browser',
+    privacy2: 'and is never uploaded to any server.',
+    notDiagnostic: 'For review only, not for diagnostic use.',
+    loadZip: 'Load zip/files',
+    loadFolder: 'Load folder',
+    help: 'Help and FAQ',
+    none: 'No DICOM files were found in what you selected.',
+    zip: 'Could not read the zip file: ',
+    unreadable: 'The files could not be read as DICOM images.',
+  },
+};
+
+const initialLang = (): Lang => {
+  try {
+    const saved = window.localStorage.getItem('lang');
+    if (saved === 'es' || saved === 'en') {
+      return saved;
+    }
+  } catch (e) {
+    /* storage blocked: fall through */
+  }
+  return (navigator.language || 'es').toLowerCase().startsWith('es') ? 'es' : 'en';
+};
+
 const getLoadButton = (onDrop, text, isDir) => {
   return (
     <Dropzone
@@ -21,7 +65,7 @@ const getLoadButton = (onDrop, text, isDir) => {
         <div {...getRootProps()}>
           <Button
             variant="default"
-            className="w-28"
+            className="w-44"
             disabled={false}
             onClick={() => {}}
           >
@@ -56,7 +100,19 @@ function Local({ modePath }: LocalProps) {
   const navigate = useNavigate();
   const dropzoneRef = useRef();
   const [dropInitiated, setDropInitiated] = React.useState(false);
-  const [message, setMessage] = React.useState('');
+  const [message, setMessage] = React.useState<{ key: string; detail?: string } | null>(null);
+  const [lang, setLangState] = React.useState<Lang>(initialLang);
+  const t = TEXT[lang];
+  const setLang = (l: Lang) => {
+    setLangState(l);
+    try {
+      window.localStorage.setItem('lang', l);
+      // OHIF's own UI language (it ships an `es` translation) follows the same choice
+      window.localStorage.setItem('i18nextLng', l === 'es' ? 'es' : 'en-US');
+    } catch (e) {
+      /* storage blocked: language just is not remembered */
+    }
+  };
 
   const LoadingIndicatorProgress = customizationService.getCustomization(
     'ui.loadingIndicatorProgress'
@@ -82,25 +138,21 @@ function Local({ modePath }: LocalProps) {
   );
 
   const onDrop = async acceptedFiles => {
-    setMessage('');
+    setMessage(null);
     setDropInitiated(true);
 
     // Unpack .zip archives and drop non-DICOM files (viewers, DLLs, readmes...)
     const { files, errors } = await expandInputFiles(acceptedFiles);
     if (files.length === 0) {
       setDropInitiated(false);
-      setMessage(
-        errors.length
-          ? `Could not read the archive: ${errors[0]}`
-          : 'No DICOM files were found in what you selected.'
-      );
+      setMessage(errors.length ? { key: 'zip', detail: errors[0] } : { key: 'none' });
       return;
     }
 
     const studies = await filesToStudies(files, dataSource);
     if (!studies.length) {
       setDropInitiated(false);
-      setMessage('The files could not be read as DICOM images.');
+      setMessage({ key: 'unreadable' });
       return;
     }
 
@@ -165,23 +217,53 @@ function Local({ modePath }: LocalProps) {
                 ) : (
                   <div className="space-y-2">
                     <p className="text-primary pt-0 text-xl">
-                      Drag and drop a DICOM folder or .zip here <br />
-                      to view it in your browser.
+                      {t.drop1} <br />
+                      {t.drop2}
                     </p>
                     <p className="text-muted-foreground text-base">
-                      Your study stays on this device: it is read by your browser
-                      <br /> and is never uploaded to any server.
+                      {t.privacy1}
+                      <br /> {t.privacy2}
                     </p>
-                    <p className="text-muted-foreground text-sm">
-                      For review only, not for diagnostic use.
-                    </p>
-                    {message && <p className="text-destructive text-base">{message}</p>}
+                    <p className="text-muted-foreground text-sm">{t.notDiagnostic}</p>
+                    {message && (
+                      <p className="text-destructive text-base">
+                        {t[message.key]}
+                        {message.detail || ''}
+                      </p>
+                    )}
                   </div>
                 )}
               </div>
               <div className="flex justify-center gap-2 pt-4">
-                {getLoadButton(onDrop, 'Load zip/files', false)}
-                {getLoadButton(onDrop, 'Load folder', true)}
+                {getLoadButton(onDrop, t.loadZip, false)}
+                {getLoadButton(onDrop, t.loadFolder, true)}
+              </div>
+              <div className="text-muted-foreground flex items-center justify-center gap-4 pt-4 text-sm">
+                <a
+                  href="/help/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary underline"
+                >
+                  {t.help}
+                </a>
+                <span>
+                  <button
+                    type="button"
+                    onClick={() => setLang('es')}
+                    className={lang === 'es' ? 'text-primary font-semibold' : 'underline'}
+                  >
+                    ES
+                  </button>
+                  {' | '}
+                  <button
+                    type="button"
+                    onClick={() => setLang('en')}
+                    className={lang === 'en' ? 'text-primary font-semibold' : 'underline'}
+                  >
+                    EN
+                  </button>
+                </span>
               </div>
             </div>
           </div>

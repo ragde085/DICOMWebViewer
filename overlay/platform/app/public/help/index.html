@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayuda · Help — DICOMWebViewer</title>
+<style>
+  :root {
+    --bg: #f6f8fb; --card: #ffffff; --fg: #17202a; --dim: #58667a; --line: #d9e0ea;
+    --acc: #1b6fd1; --acc-bg: #e8f1fc; --warn-bg: #fff6e0; --warn-line: #e8c46a;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0d1117; --card: #151b23; --fg: #e4e9f0; --dim: #93a1b3; --line: #2a3340;
+      --acc: #5aa6ff; --acc-bg: #16283f; --warn-bg: #2b2412; --warn-line: #6b5a22; color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 20px 18px 60px; }
+  header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  h1 { font-size: 1.6rem; margin: 0; }
+  h2 { font-size: 1.25rem; margin: 2rem 0 .6rem; padding-top: .4rem; border-top: 1px solid var(--line); }
+  h3 { font-size: 1.05rem; margin: 1.2rem 0 .3rem; }
+  p, li { margin: .4rem 0; }
+  a { color: var(--acc); }
+  .lang button { font: inherit; padding: 6px 14px; border: 1px solid var(--line); background: var(--card);
+    color: var(--fg); cursor: pointer; }
+  .lang button:first-child { border-radius: 8px 0 0 8px; } .lang button:last-child { border-radius: 0 8px 8px 0; border-left: 0; }
+  .lang button[aria-pressed="true"] { background: var(--acc); color: #fff; border-color: var(--acc); }
+  .open { display: inline-block; margin: 8px 0 4px; padding: 10px 18px; background: var(--acc); color: #fff;
+    border-radius: 8px; text-decoration: none; font-weight: 600; }
+  .box { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin: 12px 0; }
+  .warn { background: var(--warn-bg); border-color: var(--warn-line); }
+  .priv { background: var(--acc-bg); border-color: var(--acc); }
+  ol, ul { padding-left: 1.3rem; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 10px; margin: 8px 0; padding: 2px 16px; }
+  summary { cursor: pointer; font-weight: 600; padding: 10px 0; }
+  details[open] summary { border-bottom: 1px solid var(--line); margin-bottom: 6px; }
+  code { background: var(--acc-bg); padding: 1px 6px; border-radius: 4px; font-size: .92em; }
+  dt { font-weight: 600; margin-top: .6rem; } dd { margin: 0 0 .2rem 0; color: var(--dim); }
+  footer { margin-top: 2.5rem; color: var(--dim); font-size: .9rem; }
+  /* language switching: only the active language is shown */
+  html[lang="es"] [data-l="en"], html[lang="en"] [data-l="es"] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>DICOMWebViewer</h1>
+  <div class="lang" role="group" aria-label="Idioma / Language">
+    <button type="button" data-set="es">Español</button><button type="button" data-set="en">English</button>
+  </div>
+</header>
+
+<!-- ===================== ESPAÑOL ===================== -->
+<div data-l="es">
+  <p>Visor gratuito para ver en el navegador los estudios de imagen médica (resonancia magnética, tomografía, rayos X…) que le entregan en un disco (CD/DVD) o en un archivo ZIP. <strong>No requiere instalar nada</strong> y funciona en Windows, Mac, Linux, iPad y celulares Android.</p>
+  <a class="open" href="/localbasic">Abrir el visor</a>
+
+  <div class="box priv">
+    <strong>Su estudio no sale de su equipo.</strong> El navegador lee los archivos directamente de su computadora; no se suben a internet ni a ningún servidor. Al cerrar la pestaña, el estudio desaparece de la memoria.
+  </div>
+  <div class="box warn">
+    <strong>Solo para consulta.</strong> Este visor no es un dispositivo médico y no sustituye el estudio original ni la interpretación del médico radiólogo. No tome decisiones de diagnóstico o tratamiento con base únicamente en este visor.
+  </div>
+
+  <h2>Cómo abrir su estudio</h2>
+
+  <h3>Si tiene un disco (CD/DVD) del estudio</h3>
+  <ol>
+    <li>Inserte el disco en la computadora y ábralo desde el explorador de archivos (no ejecute <code>autorun.exe</code> ni <code>syngo_fV.exe</code>: solo funcionan en Windows y aquí no hacen falta).</li>
+    <li>Dentro del disco verá una carpeta llamada <code>DICOM</code> y un archivo <code>DICOMDIR</code>.</li>
+    <li>En esta página, arrastre <strong>la carpeta DICOM</strong> (o el disco completo) a la zona punteada, o pulse <strong>Cargar carpeta</strong> y selecciónela.</li>
+    <li>Espere a que termine de cargar. Se abrirá el visor con las imágenes.</li>
+  </ol>
+  <p>Consejo: si su computadora no tiene lector de discos, pida al hospital o centro de imagen que le entregue el estudio en un archivo ZIP o por un enlace de descarga.</p>
+
+  <h3>Si recibió un archivo .zip</h3>
+  <ol>
+    <li>No necesita descomprimirlo.</li>
+    <li>Arrastre el archivo <code>.zip</code> a la zona punteada, o pulse <strong>Cargar zip/archivos</strong>.</li>
+  </ol>
+
+  <h3>En iPad, iPhone o celular Android</h3>
+  <p>Los celulares y tabletas no permiten elegir carpetas completas. Use un archivo <strong>.zip</strong> y el botón <strong>Cargar zip/archivos</strong>. Para estudios grandes (cientos de MB) es mejor usar una computadora.</p>
+
+  <h2>Cómo usar el visor</h2>
+  <ul>
+    <li><strong>Series:</strong> el panel izquierdo muestra los “conjuntos de imágenes” del estudio (por ejemplo, cortes axiales, coronales, con contraste). Haga doble clic o arrastre una serie al área de imagen para verla.</li>
+    <li><strong>Recorrer los cortes:</strong> gire la rueda del ratón sobre la imagen, o deslice el dedo hacia arriba y abajo en pantalla táctil.</li>
+    <li><strong>Brillo y contraste, zoom, mover:</strong> use los iconos de la barra de herramientas superior y arrastre sobre la imagen.</li>
+    <li><strong>Medir y marcar:</strong> la barra de herramientas incluye herramientas de medición (por ejemplo, longitud). Las mediciones son aproximadas y solo de referencia.</li>
+    <li><strong>Varias ventanas:</strong> el botón de diseño (layout) permite ver varias series a la vez, por ejemplo para comparar.</li>
+    <li><strong>Vistas reconstruidas (MPR):</strong> si el estudio lo permite, puede ver cortes en otros planos.</li>
+  </ul>
+
+  <h2>Cómo compartir el estudio con su médico</h2>
+  <ol>
+    <li>Genere un ZIP con la carpeta <code>DICOM</code> y el archivo <code>DICOMDIR</code> (clic derecho → “Comprimir”/“Enviar a carpeta comprimida”).</li>
+    <li>Envíe el ZIP por un medio seguro (el que use su médico o institución: portal del hospital, unidad compartida privada, etc.).</li>
+    <li>Su médico abre esta misma página en cualquier navegador y arrastra el ZIP. No necesita Windows ni instalar nada.</li>
+  </ol>
+  <p>El estudio contiene datos personales y de salud: no lo publique en redes sociales ni lo envíe por canales abiertos.</p>
+
+  <h2>Preguntas frecuentes</h2>
+
+  <details><summary>¿Se sube mi estudio a internet?</summary>
+    <p>No. El servicio solo entrega el programa del visor (una página web). Sus archivos los lee el navegador en su propia computadora y se procesan ahí. La página además tiene una política de seguridad que impide que el navegador envíe datos a otros sitios.</p></details>
+
+  <details><summary>¿Necesito instalar algo o crear una cuenta?</summary>
+    <p>No. Basta con un navegador actualizado: Chrome, Edge, Firefox o Safari. No hay registro ni contraseña.</p></details>
+
+  <details><summary>El disco trae un programa (autorun.exe) y mi Mac/Linux no lo abre</summary>
+    <p>No lo necesita. Ese programa es el visor del fabricante y solo funciona en Windows. Use esta página y cargue la carpeta <code>DICOM</code> del disco.</p></details>
+
+  <details><summary>Me aparece “Out of memory”, “Sin memoria” o la pestaña se pone en blanco</summary>
+    <ul>
+      <li>Cierre otras pestañas y programas pesados y recargue la página.</li>
+      <li>Si cargó un ZIP, pruebe descomprimirlo y arrastrar la <strong>carpeta</strong>: usa menos memoria.</li>
+      <li>Use una computadora en lugar de un celular, y Chrome o Edge de 64 bits.</li>
+      <li>Los estudios muy grandes (más de 1 GB) pueden necesitar un equipo con más memoria RAM.</li>
+    </ul></details>
+
+  <details><summary>Dice “No se encontraron archivos DICOM”</summary>
+    <ul>
+      <li>Asegúrese de arrastrar la carpeta <code>DICOM</code> (o el disco completo) y no un solo programa o documento.</li>
+      <li>Si es un ZIP, verifique que no tenga contraseña y que no esté dañado (pruebe abrirlo con su computadora).</li>
+      <li>Si el ZIP contiene otro ZIP dentro, descomprima el primero.</li>
+    </ul></details>
+
+  <details><summary>Carga, pero faltan series o hay imágenes muy oscuras</summary>
+    <p>Algunas series son especiales: los localizadores (imágenes de referencia), las proyecciones (MIP) o los reportes de protocolo. Puede ajustar el brillo y el contraste con la herramienta de la barra superior. Si falta una serie completa, avise a quien le entregó el estudio.</p></details>
+
+  <details><summary>¿Puedo usarlo para diagnóstico?</summary>
+    <p>No. Es una herramienta de consulta. El diagnóstico lo hace el médico especialista con el estudio original y software certificado.</p></details>
+
+  <details><summary>¿Funciona sin internet?</summary>
+    <p>Necesita internet para abrir la página la primera vez. Después, sus estudios se leen localmente, pero la página no está pensada para uso sin conexión.</p></details>
+
+  <details><summary>¿Se guarda algo en mi equipo o puedo guardar mis mediciones?</summary>
+    <p>El visor no guarda su estudio. Si necesita conservar una imagen o una medición, tome una captura de pantalla. Al cerrar la pestaña se pierde lo que haya marcado.</p></details>
+
+  <details><summary>¿Cuánto cuesta? ¿Quién lo hace?</summary>
+    <p>Es gratuito y de código abierto. Está basado en el visor OHIF (licencia MIT). El código está en <a href="https://github.com/ragde085/DICOMWebViewer" target="_blank" rel="noopener">github.com/ragde085/DICOMWebViewer</a>, donde también puede reportar problemas.</p></details>
+
+  <h2>Glosario</h2>
+  <dl>
+    <dt>DICOM</dt><dd>Formato estándar de las imágenes médicas. Cada imagen o “corte” es un archivo, a veces sin extensión.</dd>
+    <dt>DICOMDIR</dt><dd>Archivo índice del disco con la lista de estudios y series.</dd>
+    <dt>Serie</dt><dd>Un grupo de cortes tomados con una misma secuencia o plano (por ejemplo, “T2 axial”).</dd>
+    <dt>Corte</dt><dd>Una sola imagen de la serie, como una rebanada del cuerpo.</dd>
+    <dt>MPR</dt><dd>Reconstrucción de cortes en otros planos a partir de los originales.</dd>
+    <dt>MIP</dt><dd>Proyección de máxima intensidad: imagen de resumen (por ejemplo, de vasos o vías biliares).</dd>
+  </dl>
+</div>
+
+<!-- ===================== ENGLISH ===================== -->
+<div data-l="en">
+  <p>A free viewer for medical imaging studies (MRI, CT, X-ray…) delivered on a disc (CD/DVD) or as a ZIP file. <strong>Nothing to install</strong>; it runs in the browser on Windows, Mac, Linux, iPad and Android.</p>
+  <a class="open" href="/localbasic">Open the viewer</a>
+
+  <div class="box priv">
+    <strong>Your study never leaves your device.</strong> The browser reads the files straight from your computer; nothing is uploaded to the internet or to any server. When you close the tab, the study is gone from memory.
+  </div>
+  <div class="box warn">
+    <strong>For review only.</strong> This viewer is not a medical device and does not replace the original study or a radiologist's report. Do not make diagnostic or treatment decisions based only on this viewer.
+  </div>
+
+  <h2>How to open your study</h2>
+
+  <h3>If you have a disc (CD/DVD)</h3>
+  <ol>
+    <li>Insert the disc and open it in your file manager (do not run <code>autorun.exe</code> or <code>syngo_fV.exe</code>: they only work on Windows and are not needed here).</li>
+    <li>Inside you will see a folder called <code>DICOM</code> and a file called <code>DICOMDIR</code>.</li>
+    <li>On this page, drag <strong>the DICOM folder</strong> (or the whole disc) onto the dotted area, or press <strong>Load folder</strong> and select it.</li>
+    <li>Wait for it to finish loading. The viewer opens with the images.</li>
+  </ol>
+  <p>Tip: if your computer has no disc drive, ask the hospital or imaging center for the study as a ZIP file or a download link.</p>
+
+  <h3>If you received a .zip file</h3>
+  <ol>
+    <li>You do not need to unzip it.</li>
+    <li>Drag the <code>.zip</code> onto the dotted area, or press <strong>Load zip/files</strong>.</li>
+  </ol>
+
+  <h3>On iPad, iPhone or Android</h3>
+  <p>Phones and tablets cannot pick whole folders. Use a <strong>.zip</strong> file and the <strong>Load zip/files</strong> button. For large studies (hundreds of MB) a computer works better.</p>
+
+  <h2>How to use the viewer</h2>
+  <ul>
+    <li><strong>Series:</strong> the left panel lists the study's image sets (for example axial or coronal slices, with contrast). Double-click or drag a series into the image area to view it.</li>
+    <li><strong>Scroll through slices:</strong> turn the mouse wheel over the image, or swipe up and down on a touch screen.</li>
+    <li><strong>Brightness and contrast, zoom, pan:</strong> use the icons in the top toolbar, then drag over the image.</li>
+    <li><strong>Measure and mark:</strong> the toolbar has measurement tools (for example, length). Measurements are approximate and for reference only.</li>
+    <li><strong>Multiple windows:</strong> the layout button shows several series at once, for example to compare.</li>
+    <li><strong>Reconstructed views (MPR):</strong> if the study allows it, you can view slices in other planes.</li>
+  </ul>
+
+  <h2>How to share the study with your doctor</h2>
+  <ol>
+    <li>Make a ZIP of the <code>DICOM</code> folder and the <code>DICOMDIR</code> file (right-click → “Compress”/“Send to compressed folder”).</li>
+    <li>Send the ZIP through a secure channel (whatever your doctor or institution uses: hospital portal, private shared drive, etc.).</li>
+    <li>Your doctor opens this same page in any browser and drags in the ZIP. No Windows and no installation needed.</li>
+  </ol>
+  <p>The study contains personal and health data: do not post it on social media or send it over open channels.</p>
+
+  <h2>Frequently asked questions</h2>
+
+  <details><summary>Is my study uploaded to the internet?</summary>
+    <p>No. The service only delivers the viewer program (a web page). Your files are read and processed by the browser on your own computer. The page also carries a security policy that prevents the browser from sending data to other sites.</p></details>
+
+  <details><summary>Do I need to install anything or create an account?</summary>
+    <p>No. An up-to-date browser is enough: Chrome, Edge, Firefox or Safari. No sign-up, no password.</p></details>
+
+  <details><summary>The disc has a program (autorun.exe) and my Mac/Linux cannot open it</summary>
+    <p>You do not need it. That program is the manufacturer's viewer and only works on Windows. Use this page and load the disc's <code>DICOM</code> folder.</p></details>
+
+  <details><summary>I get “Out of memory” or the tab goes blank</summary>
+    <ul>
+      <li>Close other tabs and heavy programs, then reload the page.</li>
+      <li>If you loaded a ZIP, try unzipping it and dragging the <strong>folder</strong> instead: it uses less memory.</li>
+      <li>Use a computer rather than a phone, with 64-bit Chrome or Edge.</li>
+      <li>Very large studies (over 1 GB) may need a machine with more RAM.</li>
+    </ul></details>
+
+  <details><summary>It says “No DICOM files were found”</summary>
+    <ul>
+      <li>Make sure you dragged the <code>DICOM</code> folder (or the whole disc), not a single program or document.</li>
+      <li>If it is a ZIP, check that it has no password and is not damaged (try opening it on your computer).</li>
+      <li>If the ZIP contains another ZIP inside, unzip the outer one first.</li>
+    </ul></details>
+
+  <details><summary>It loads, but some series are missing or very dark</summary>
+    <p>Some series are special: localizers (reference images), projections (MIP) or protocol reports. You can adjust brightness and contrast with the toolbar tool. If a whole series is missing, tell whoever gave you the study.</p></details>
+
+  <details><summary>Can I use it for diagnosis?</summary>
+    <p>No. It is a review tool. Diagnosis is made by the specialist physician using the original study and certified software.</p></details>
+
+  <details><summary>Does it work without internet?</summary>
+    <p>You need internet to open the page the first time. After that, your studies are read locally, but the page is not designed for offline use.</p></details>
+
+  <details><summary>Is anything stored on my computer, and can I save my measurements?</summary>
+    <p>The viewer does not store your study. To keep an image or a measurement, take a screenshot. Anything you marked is lost when you close the tab.</p></details>
+
+  <details><summary>How much does it cost? Who makes it?</summary>
+    <p>It is free and open source, based on the OHIF viewer (MIT license). The code is at <a href="https://github.com/ragde085/DICOMWebViewer" target="_blank" rel="noopener">github.com/ragde085/DICOMWebViewer</a>, where you can also report problems.</p></details>
+
+  <h2>Glossary</h2>
+  <dl>
+    <dt>DICOM</dt><dd>The standard format for medical images. Each image or “slice” is one file, sometimes without an extension.</dd>
+    <dt>DICOMDIR</dt><dd>The disc's index file listing the studies and series.</dd>
+    <dt>Series</dt><dd>A group of slices taken with the same sequence or plane (for example, “axial T2”).</dd>
+    <dt>Slice</dt><dd>A single image in a series, like one slice of the body.</dd>
+    <dt>MPR</dt><dd>Reconstruction of slices in other planes from the originals.</dd>
+    <dt>MIP</dt><dd>Maximum intensity projection: a summary image (for example, of vessels or bile ducts).</dd>
+  </dl>
+</div>
+
+<footer>
+  <span data-l="es">DICOMWebViewer · basado en OHIF Viewer (MIT) · para consulta, no para diagnóstico.</span>
+  <span data-l="en">DICOMWebViewer · built on OHIF Viewer (MIT) · for review, not for diagnosis.</span>
+</footer>
+
+</div>
+<script>
+(function () {
+  var html = document.documentElement, buttons = document.querySelectorAll('.lang button');
+  function pick() {
+    var q = /[?&]lang=(es|en)/.exec(location.search); if (q) return q[1];
+    try { var s = localStorage.getItem('lang'); if (s === 'es' || s === 'en') return s; } catch (e) {}
+    return (navigator.language || 'es').toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
+  }
+  function set(l) {
+    html.lang = l;
+    document.title = l === 'es' ? 'Ayuda — DICOMWebViewer' : 'Help — DICOMWebViewer';
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.set === l ? 'true' : 'false'); });
+    try { localStorage.setItem('lang', l); } catch (e) {}
+  }
+  buttons.forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.set); }); });
+  set(pick());
+})();
+</script>
+</body>
+</html>
