@@ -6,6 +6,8 @@
   // Explicit, so the deploy log stops warning about defaults.
   "workers_dev": true,
   "preview_urls": true,
+  // Required by `wrangler preview`, the command Cloudflare runs for non-production branch builds.
+  "previews": {},
   // The custom domain ohifviewer.garyvm.dev is attached in the Cloudflare dashboard
   // (Worker -> Domains). It is not listed here so deploys do not need zone permissions.
   "assets": {
