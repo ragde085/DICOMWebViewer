@@ -40,6 +40,16 @@
   code { background: var(--acc-bg); padding: 1px 6px; border-radius: 4px; font-size: .92em; }
   dt { font-weight: 600; margin-top: .6rem; } dd { margin: 0 0 .2rem 0; color: var(--dim); }
   footer { margin-top: 2.5rem; color: var(--dim); font-size: .9rem; }
+  body { overflow-wrap: anywhere; }
+  @media (max-width: 520px) {
+    .wrap { padding: 14px 14px 48px; }
+    h1 { font-size: 1.35rem; }
+    h2 { font-size: 1.15rem; }
+    .open { display: block; text-align: center; padding: 14px 18px; }
+    .lang button { padding: 8px 16px; }
+    summary { padding: 12px 0; }
+    details { padding: 0 12px; }
+  }
   /* language switching: only the active language is shown */
   html[lang="es"] [data-l="en"], html[lang="en"] [data-l="es"] { display: none !important; }
 </style>

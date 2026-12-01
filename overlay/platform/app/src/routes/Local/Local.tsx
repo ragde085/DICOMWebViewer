@@ -55,6 +55,16 @@ const initialLang = (): Lang => {
   return (navigator.language || 'es').toLowerCase().startsWith('es') ? 'es' : 'en';
 };
 
+// Phones and tablets cannot pick whole folders (iOS Safari and Android Chrome
+// ignore directory selection), so only offer the zip/files button there.
+const isTouchDevice = (): boolean => {
+  const ua = navigator.userAgent || '';
+  return (
+    /Android|iPhone|iPad|iPod/i.test(ua) ||
+    (navigator.maxTouchPoints > 1 && /Mac/i.test(navigator.platform || '')) // iPadOS reports as Mac
+  );
+};
+
 const getLoadButton = (onDrop, text, isDir) => {
   return (
     <Dropzone
@@ -62,10 +72,13 @@ const getLoadButton = (onDrop, text, isDir) => {
       noDrag
     >
       {({ getRootProps, getInputProps }) => (
-        <div {...getRootProps()}>
+        <div
+          {...getRootProps()}
+          className="w-full sm:w-auto"
+        >
           <Button
             variant="default"
-            className="w-44"
+            className="h-11 w-full sm:h-9 sm:w-44"
             disabled={false}
             onClick={() => {}}
           >
@@ -204,10 +217,10 @@ function Local({ modePath }: LocalProps) {
           {...getRootProps()}
           style={{ width: '100%', height: '100%' }}
         >
-          <div className="flex h-screen w-screen items-center justify-center">
-            <div className="bg-muted border-primary/60 mx-auto space-y-2 rounded-xl border border-dashed py-12 px-12 drop-shadow-md">
+          <div className="flex min-h-screen w-screen items-center justify-center py-4">
+            <div className="bg-muted border-primary/60 mx-4 w-full max-w-xl space-y-2 rounded-xl border border-dashed px-5 py-8 drop-shadow-md sm:px-12 sm:py-12">
               <div className="flex items-center justify-center">
-                <Icons.OHIFLogoColorDarkBackground className="h-18" />
+                <Icons.OHIFLogoColorDarkBackground className="h-14 sm:h-18" />
               </div>
               <div className="space-y-2 py-6 text-center">
                 {dropInitiated ? (
@@ -216,13 +229,13 @@ function Local({ modePath }: LocalProps) {
                   </div>
                 ) : (
                   <div className="space-y-2">
-                    <p className="text-primary pt-0 text-xl">
-                      {t.drop1} <br />
+                    <p className="text-primary pt-0 text-lg sm:text-xl">
+                      {t.drop1} <br className="hidden sm:inline" />
                       {t.drop2}
                     </p>
                     <p className="text-muted-foreground text-base">
-                      {t.privacy1}
-                      <br /> {t.privacy2}
+                      {t.privacy1} <br className="hidden sm:inline" />
+                      {t.privacy2}
                     </p>
                     <p className="text-muted-foreground text-sm">{t.notDiagnostic}</p>
                     {message && (
@@ -234,11 +247,11 @@ function Local({ modePath }: LocalProps) {
                   </div>
                 )}
               </div>
-              <div className="flex justify-center gap-2 pt-4">
+              <div className="flex flex-col items-stretch justify-center gap-3 pt-4 sm:flex-row sm:items-center sm:gap-2">
                 {getLoadButton(onDrop, t.loadZip, false)}
-                {getLoadButton(onDrop, t.loadFolder, true)}
+                {!isTouchDevice() && getLoadButton(onDrop, t.loadFolder, true)}
               </div>
-              <div className="text-muted-foreground flex items-center justify-center gap-4 pt-4 text-sm">
+              <div className="text-muted-foreground flex flex-wrap items-center justify-center gap-x-4 gap-y-2 pt-4 text-sm">
                 <a
                   href="/help/"
                   target="_blank"
