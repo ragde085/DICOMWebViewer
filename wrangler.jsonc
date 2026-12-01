@@ -3,9 +3,10 @@
   // name of the project you create in the dashboard (Workers & Pages -> Create).
   "name": "dicomwebviewer",
   "compatibility_date": "2026-12-01",
-  // Explicit, so the deploy log stops warning about defaults.
-  "workers_dev": true,
-  "preview_urls": true,
+  // All traffic goes through the custom domain so Cloudflare's WAF rate limiting
+  // applies; the workers.dev address and per-version preview URLs bypass it.
+  "workers_dev": false,
+  "preview_urls": false,
   // Required by `wrangler preview`, the command Cloudflare runs for non-production branch builds.
   "previews": {},
   // The custom domain ohifviewer.garyvm.dev is attached in the Cloudflare dashboard
