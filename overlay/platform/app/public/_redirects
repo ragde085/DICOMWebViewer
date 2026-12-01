@@ -1,0 +1,6 @@
+# Cloudflare Pages redirects.
+# The landing page is the drag-and-drop loader that opens the viewer directly.
+/  /localbasic  302
+
+# Single-page app fallback (client-side routes such as /viewer/dicomlocal).
+/*  /index.html  200

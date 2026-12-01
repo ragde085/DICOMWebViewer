@@ -1,0 +1,20 @@
+# Build output and the fetched OHIF checkout (scripts/build.sh recreates both)
+ohif-src/
+dist/
+node_modules/
+
+# Never commit patient data
+*.dcm
+*.DCM
+DICOMDIR
+DICOM/
+Resonancia*/
+visor_web/
+*.zip
+Zone.Identifier
+*:Zone.Identifier
+
+# Windows launchers that ship on imaging discs
+autorun.exe
+Autorun.inf
+syngo_fV/
