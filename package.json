@@ -1,0 +1,12 @@
+{
+  "name": "dicomwebviewer",
+  "private": true,
+  "description": "Browser-only DICOM viewer (OHIF) for Cloudflare",
+  "scripts": {
+    "build": "npm i -g pnpm@12 && bash scripts/build.sh",
+    "serve": "python3 scripts/serve.py"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

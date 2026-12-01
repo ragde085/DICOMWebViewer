@@ -1,0 +1,13 @@
+{
+  // Cloudflare Workers (static assets) deployment. The worker name must match the
+  // name of the project you create in the dashboard (Workers & Pages -> Create).
+  "name": "dicomwebviewer",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    // Output of scripts/build.sh. _headers (privacy-lock CSP) and _redirects
+    // inside it are applied by Cloudflare automatically.
+    "directory": "./dist",
+    // Client-side routes such as /viewer/dicomlocal serve index.html.
+    "not_found_handling": "single-page-application"
+  }
+}

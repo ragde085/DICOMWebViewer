@@ -46,9 +46,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         clean = path.split("?")[0].split("#")[0]
         fs = super().translate_path(clean)
         if clean != "/" and not os.path.exists(fs):
-            for src, dst, status in REDIRECTS:
-                if src.endswith("*") and status == 200:      # SPA fallback
-                    return os.path.join(ROOT, dst.lstrip("/"))
+            # SPA fallback, like not_found_handling = single-page-application
+            return os.path.join(ROOT, "index.html")
         return fs
 
     def do_GET(self):

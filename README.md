@@ -47,19 +47,27 @@ python3 scripts/serve.py   # serves ./dist with the same headers/redirects as Pa
 To move to a newer OHIF release, change `OHIF_TAG` in `scripts/build.sh`. Because `Local.tsx` is a patched
 copy of OHIF's file, diff it against the new release's version first.
 
-## Deploy on Cloudflare Pages (free)
+## Deploy on Cloudflare (free)
+
+Deployed as a Cloudflare Worker serving static assets (`wrangler.jsonc`); no Worker code runs.
 
 1. Push this repo to GitHub.
-2. Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git → pick the repo.
-3. Build settings:
-   - Build command: `npm i -g pnpm@12 && bash scripts/build.sh`
-   - Build output directory: `dist`
-   - Environment variable: `NODE_VERSION` = `24`
-4. Deploy. Pages limits (25 MiB per file, 20,000 files) are well above what the build produces.
+2. Cloudflare dashboard → Workers & Pages → Create → Import a repository → pick this repo.
+3. Project name: `dicomwebviewer` (must match `name` in `wrangler.jsonc`).
+4. Build settings:
+   - Build command: `npm run build` (runs `npm i -g pnpm@12 && bash scripts/build.sh`)
+   - Deploy command: `npx wrangler deploy`
+   - Node 24 is picked up from `.node-version`; if the build image ignores it, add the build variable
+     `NODE_VERSION` = `24`.
+5. Save and deploy. Every push to `main` redeploys. Cloudflare's limits (25 MiB per file, 20,000 files)
+   are well above what the build produces (largest file about 19 MB).
 
-The Pages build itself has not been tried yet (the local build takes about a minute plus the dependency
-install). If it runs out of time or memory, build locally with `bash scripts/build.sh`, then upload `dist/`
-with `npx wrangler pages deploy dist`.
+`dist/_headers` carries the privacy-lock CSP and `dist/_redirects` sends `/` to the loader; Cloudflare applies
+both automatically. Client-side routes work through `not_found_handling: single-page-application`.
+
+The Cloudflare build itself has not been tried yet (locally the build takes about a minute plus the
+dependency install). If it runs out of time or memory, build locally with `bash scripts/build.sh`, then
+upload with `npx wrangler deploy`.
 
 ## Limits
 

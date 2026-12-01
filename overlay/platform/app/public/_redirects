@@ -1,6 +1,4 @@
-# Cloudflare Pages redirects.
-# The landing page is the drag-and-drop loader that opens the viewer directly.
+# Cloudflare redirects. The landing page is the drag-and-drop loader that opens
+# the viewer directly. (Client-side routes need no rule here: wrangler.jsonc sets
+# not_found_handling = single-page-application.)
 /  /localbasic  302
-
-# Single-page app fallback (client-side routes such as /viewer/dicomlocal).
-/*  /index.html  200
