@@ -6,7 +6,7 @@ A free viewer that opens medical imaging studies (MRI, CT, X-ray…) in any web 
 the **.zip** you received on a disc or by download onto the page and read it, on Windows, Mac, Linux, iPad or
 Android. No install, no account, no `autorun.exe`.
 
-**Open the viewer: https://dicomwebviewer.garyvm.workers.dev**
+**Open the viewer: https://ohifviewer.garyvm.dev**
 
 ## Quick start
 

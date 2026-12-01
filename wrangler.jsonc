@@ -6,6 +6,8 @@
   // Explicit, so the deploy log stops warning about defaults.
   "workers_dev": true,
   "preview_urls": true,
+  // The custom domain ohifviewer.garyvm.dev is attached in the Cloudflare dashboard
+  // (Worker -> Domains). It is not listed here so deploys do not need zone permissions.
   "assets": {
     // Output of scripts/build.sh. _headers (privacy-lock CSP) and _redirects
     // inside it are applied by Cloudflare automatically.

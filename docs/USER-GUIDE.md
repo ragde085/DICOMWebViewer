@@ -13,7 +13,7 @@ installing anything. It works on Windows, Mac, Linux, iPad and Android.
 
 ## 1. Open your study
 
-Open the viewer: **https://dicomwebviewer.garyvm.workers.dev**
+Open the viewer: **https://ohifviewer.garyvm.dev**
 
 ### You have a disc (CD/DVD)
 

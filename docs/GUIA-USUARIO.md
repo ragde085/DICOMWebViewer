@@ -13,7 +13,7 @@ navegador, sin instalar nada. Funciona en Windows, Mac, Linux, iPad y celulares 
 
 ## 1. Abrir su estudio
 
-Abra el visor: **https://dicomwebviewer.garyvm.workers.dev**
+Abra el visor: **https://ohifviewer.garyvm.dev**
 
 ### Si tiene un disco (CD/DVD)
 

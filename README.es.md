@@ -6,7 +6,7 @@ Visor gratuito que abre estudios de imagen médica (resonancia magnética, tomog
 navegador. Arrastre a la página la **carpeta** o el **.zip** que recibió en un disco o por descarga y véalo en
 Windows, Mac, Linux, iPad o Android. Sin instalar nada, sin cuenta y sin `autorun.exe`.
 
-**Abrir el visor: https://dicomwebviewer.garyvm.workers.dev**
+**Abrir el visor: https://ohifviewer.garyvm.dev**
 
 ## Inicio rápido
 
